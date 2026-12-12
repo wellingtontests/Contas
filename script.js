@@ -41,11 +41,11 @@ const kpi=(t,v,s,c)=>`<div class="card kpi ${c||''}"><small>${t}</small><b>${v}<
 
 /* ===== Estado de tela ===== */
 let V='dash',M=CM,F={m:'',c:'',s:'',q:''},PC='',PM=CM,RF=addM(CM,-5),RT=CM;
-const NAV=[['dash','▦','Dashboard'],['bills','☰','Minhas Contas'],['cards','▭','Cartões de Crédito'],['buys','⇄','Compras e Faturas'],['rep','◔','Relatórios'],['set','⚙','Configurações']];
+const NAV=[['dash','▦','Dashboard','Início'],['bills','☰','Minhas Contas','Contas'],['cards','▭','Cartões de Crédito','Cartões'],['buys','⇄','Compras e Faturas','Faturas'],['rep','◔','Relatórios','Relatório'],['set','⚙','Configurações','Ajustes']];
 const go=v=>{V=v;render()};
 function render(){
  document.documentElement.dataset.t=S.theme;
- $('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==V?'on':''}" onclick="go('${n[0]}')">${n[1]} <span>${n[2]}</span></button>`).join('');
+ $('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==V?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b><span>${n[2]}</span><em>${n[3]}</em></button>`).join('');
  $('#main').innerHTML=VIEWS[V]();scrollTo(0,0)}
 const toggleTheme=()=>{S.theme=S.theme=='dark'?'light':'dark';save();render()};
 const done=()=>{save();render()};
