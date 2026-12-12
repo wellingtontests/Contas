@@ -40,13 +40,13 @@ const bars=(e,tot)=>e.length?e.map(([k,v])=>`<div><div class="row" style="border
 const kpi=(t,v,s,c)=>`<div class="card kpi ${c||''}"><small>${t}</small><b>${v}</b><small>${s||''}</small></div>`;
 
 /* ===== Estado de tela ===== */
-let V='dash',M=CM,F={m:'',c:'',s:'',q:''},PC='',PM=CM,RF=addM(CM,-5),RT=CM;
-const NAV=[['dash','▦','Dashboard','Início'],['bills','☰','Minhas Contas','Contas'],['cards','▭','Cartões de Crédito','Cartões'],['buys','⇄','Compras e Faturas','Faturas'],['rep','◔','Relatórios','Relatório'],['set','⚙','Configurações','Ajustes']];
+let LV='',V='dash',M=CM,F={m:'',c:'',s:'',q:''},PC='',PM=CM,RF=addM(CM,-5),RT=CM;
+const NAV=[['dash','▦','Dashboard','Início'],['bills','☰','Minhas Contas','Contas'],['cards','▭','Cartões de Crédito','Cartões'],['buys','⇄','Compras e Faturas','Faturas'],['rep','◔','Relatórios','Gráficos'],['set','⚙','Configurações','Ajustes']];
 const go=v=>{V=v;render()};
 function render(){
  document.documentElement.dataset.t=S.theme;
  $('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==V?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b><span>${n[2]}</span><em>${n[3]}</em></button>`).join('');
- $('#main').innerHTML=VIEWS[V]();scrollTo(0,0)}
+ const ch=V!==LV;LV=V;const m=$('#main');m.className=ch?'enter':'';m.innerHTML=VIEWS[V]();if(ch)scrollTo(0,0)}
 const toggleTheme=()=>{S.theme=S.theme=='dark'?'light':'dark';save();render()};
 const done=()=>{save();render()};
 
