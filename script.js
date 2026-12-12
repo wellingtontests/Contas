@@ -3,10 +3,10 @@
 const K='mc_v1',$=s=>document.querySelector(s);
 const DEF=()=>({bills:[],cards:[],buys:[],paidInv:{},cats:['Faculdade','Cartão','Internet','Água','Energia','Empréstimo','Alimentação','Transporte','Outros'],meths:['Pix','Boleto','Débito','Cartão de crédito','Dinheiro'],theme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'});
 let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)))}catch(e){S=DEF()}
-const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const TD=new Date().toLocaleDateString('sv'),CM=TD.slice(0,7);
+const _n=new Date(),TD=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0'),CM=TD.slice(0,7);
 const R=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const D=d=>d?d.split('-').reverse().join('/'):'—';
 const ML=m=>['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+m.slice(5)-1]+'/'+m.slice(2,4);
@@ -58,8 +58,9 @@ function openForm(t,f,v,cb){
    h=`<select name="${x.k}">${o.map(p=>`<option value="${esc(p[0])}" ${p[0]==v[x.k]?'selected':''}>${esc(p[1])}</option>`).join('')}</select>`}
   else h=`<input name="${x.k}" type="${x.t}" ${x.r?'required':''} ${x.t=='number'?`step="${x.s||'0.01'}" min="${x.s?1:0}"${x.mx?' max="'+x.mx+'"':''}`:''} value="${esc(v[x.k]??'')}">`;
   return `<label>${x.l}${h}</label>`}).join('')}
-  <div class="act"><button type="button" onclick="dlg.close()">Cancelar</button><button class="pri">Salvar</button></div></form>`;
- $('#fm').onsubmit=e=>{e.preventDefault();cb(Object.fromEntries(new FormData(e.target)));d.close();done()};d.showModal()}
+  <div class="act"><button type="button" onclick="closeD()">Cancelar</button><button class="pri">Salvar</button></div></form>`;
+ $('#fm').onsubmit=e=>{e.preventDefault();cb(Object.fromEntries(new FormData(e.target)));closeD();done()};if(d.showModal)d.showModal();else{d.classList.add('fb');d.setAttribute('open','')}}
+const closeD=()=>{const d=$('#dlg');if(d.close)d.close();else d.removeAttribute('open')};
 
 /* ===== Dashboard ===== */
 function vDash(){
@@ -120,7 +121,7 @@ const ec=id=>{const c=card(id);openForm('Editar cartão',cf(),{...c,avail:avail(
 const dc=id=>{if(confirm('Excluir este cartão e todas as compras dele?')){S.cards=S.cards.filter(c=>c.id!=id);S.buys=S.buys.filter(b=>b.card!=id);for(const k in S.paidInv)if(k.startsWith(id+'|'))delete S.paidInv[k];done()}};
 function vCards(){
  return `<div class="top"><div><h1>Cartões de Crédito</h1><p class="sub">Limites, fechamento e vencimento</p></div><button class="pri" onclick="nc()">+ Novo cartão</button></div>
- ${S.cards.length?`<div class="grid g2">${S.cards.map(c=>{const u=used(c),inv=items().find(x=>x.key==c.id+'|'+CM);return `<div class="cc" style="background:linear-gradient(135deg,${c.color},color-mix(in srgb,${c.color} 55%,#000))">
+ ${S.cards.length?`<div class="grid g2">${S.cards.map(c=>{const u=used(c),inv=items().find(x=>x.key==c.id+'|'+CM);return `<div class="cc" style="background:${c.color} linear-gradient(135deg,rgba(255,255,255,.18),rgba(0,0,0,.4))">
  <div class="row" style="border:0;padding:0"><b style="font-size:18px">${esc(cn(c))}</b><span>${esc(c.brand)}</span></div><small>${esc(c.bank)}</small>
  <div style="font-size:24px;font-weight:700">${R(avail(c))}</div><small>disponível de ${R(c.limit)}</small>
  <div class="pb"><i style="width:${Math.min(100,u/c.limit*100)}%"></i></div>
