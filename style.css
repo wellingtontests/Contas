@@ -59,11 +59,16 @@ dialog label{display:block;margin-bottom:10px;font-size:13px;color:var(--mu)}
 dialog input[type=color]{height:40px;padding:2px}
 .act{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 @media(max-width:760px){
- body{flex-direction:column-reverse}
- aside{width:100%;height:auto;position:fixed;bottom:0;left:0;right:0;z-index:5;flex-direction:row;padding:6px;border:0;border-top:1px solid var(--bd)}
+ body{display:block}
+ aside{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;height:62px;z-index:5;flex-direction:row;align-items:center;gap:0;padding:0 6px;border-right:0;border-top:1px solid var(--bd)}
  .logo,#th span{display:none}
- nav{flex-direction:row;justify-content:space-around}
- nav button span{display:none}nav button{font-size:20px;padding:8px 12px}
- main{padding:16px 14px 90px}
+ nav{flex:1;flex-direction:row;justify-content:space-around;align-items:center;height:100%}
+ nav button{padding:8px 14px;font-size:20px;align-items:center}
+ nav button span{display:none}
+ #th{padding:8px 12px;border:0;font-size:20px}
+ main{padding:16px 14px 84px;max-width:100%}
+ .top h1{font-size:22px}
+ .bar>*{min-width:100%}
+ .chart{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
